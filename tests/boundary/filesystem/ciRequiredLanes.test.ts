@@ -64,6 +64,32 @@ it("keeps every SQLite runtime selector inside the published package engine rang
     expect(subset(selector, engines.node), selector).toBe(true);
 });
 
+it("pins the Node 26 SQLite lane to 26.14.0 until nodejs/node#68144 is fixed", async () => {
+  const { strategy, steps } = z
+    .object({
+      strategy: z.object({ matrix: z.object({ node: z.array(z.string()) }) }),
+      steps: z.array(
+        z.object({
+          uses: z.string().optional(),
+          with: z.record(z.string(), z.unknown()).optional(),
+        }),
+      ),
+    })
+    .parse((await workflow("sqlite-runtime.yml")).jobs.sqlite);
+  const node26 = strategy.matrix.node.filter(
+    (selector) => minVersion(selector)?.major === 26,
+  );
+  expect(node26).toHaveLength(1);
+  const setupNode = steps.filter((step) =>
+    step.uses?.startsWith("actions/setup-node@"),
+  );
+  expect(setupNode).toHaveLength(1);
+  expect(setupNode[0]?.with).toMatchObject({
+    "node-version": `\${{ matrix.node == '${node26[0]}' && '26.14.0' || matrix.node }}`,
+    "check-latest": `\${{ matrix.node != '${node26[0]}' }}`,
+  });
+});
+
 it("binds SQLite compatibility jobs to the build's prepared runtime artifact and root layout", async () => {
   expect((await workflow()).jobs["sqlite-runtime"]?.if).toBe(
     "needs.changes.outputs.sqlite == 'true'",
