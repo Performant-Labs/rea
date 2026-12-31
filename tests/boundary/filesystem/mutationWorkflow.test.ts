@@ -85,7 +85,7 @@ it("runs both complete canonical sweeps independently of PR and release gates", 
   expect(upload?.with?.name).toBe(
     "mutation-${{ matrix.suite }}-${{ github.run_attempt }}",
   );
-  expect(upload?.with?.["retention-days"]).toBe(7);
+  expect(upload?.with?.["retention-days"]).toBe(3);
   const paths = z.string().parse(upload?.with?.path).trim().split("\n");
   for (const { suite, config } of job.strategy.matrix.include) {
     const canonical = z

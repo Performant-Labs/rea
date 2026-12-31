@@ -202,7 +202,7 @@ jobs:
           path: .cache/static-checks/
           include-hidden-files: true
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3
 
   static-deep:
     name: Deep static checks
@@ -268,7 +268,7 @@ jobs:
           path: .cache/static-checks/
           include-hidden-files: true
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3
 
   python:
     name: Python producer tests
@@ -317,7 +317,7 @@ jobs:
           path: .vitest/blob/*
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 3
 
   test-shard:
     name: Test shard (${{ matrix.shard }})
@@ -367,7 +367,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           overwrite: true
-          retention-days: 7
+          retention-days: 3
 
   reverse-tools-quality:
     name: Reverse tools quality
@@ -400,7 +400,7 @@ jobs:
             coverage/reverse-tools/
             reports/mutation/
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 3
 
   build:
     name: Build package
@@ -588,7 +588,7 @@ jobs:
             .cache/ci-test-selection/report.json
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
       # Default-branch runs only. Pull-request artifacts share this name and
       # the lookup reads one page, so publishing them would hide main.
       - name: Publish successful timing history
@@ -848,7 +848,7 @@ jobs:
             readiness-summary.json
             readiness-report.json
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
 
   windows-curated:
     name: Windows capability and package lane
@@ -996,7 +996,7 @@ jobs:
         with:
           name: windows-capabilities
           path: windows-capabilities.json
-          retention-days: 30
+          retention-days: 3
 
   docs:
     name: Documentation

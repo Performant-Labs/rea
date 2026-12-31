@@ -192,7 +192,7 @@ it("retains available quality diagnostics after failure without keeping canceled
   ).toEqual(
     expect.arrayContaining(["coverage/reverse-tools/", "reports/mutation/"]),
   );
-  expect(options["retention-days"]).toBe(7);
+  expect(options["retention-days"]).toBe(3);
   expect(options["if-no-files-found"]).toBe("warn");
 });
 
@@ -221,7 +221,7 @@ it("starts source feedback before build and requires both groups without waiving
   expect(deepUpload?.with).toMatchObject({
     path: ".cache/static-checks/",
     "if-no-files-found": "ignore",
-    "retention-days": 7,
+    "retention-days": 3,
   });
   const deepSteps = jobs["static-deep"]?.steps ?? [];
   const contextIndex = deepSteps.findIndex(

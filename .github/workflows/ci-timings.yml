@@ -56,7 +56,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           overwrite: true
-          retention-days: 14
+          retention-days: 3
       - name: Install dependencies for static failure attribution
         id: failure-deps
         if: ${{ !cancelled() && hashFiles('.cache/ci-job-timings/batch-manifest.json') != '' }}
@@ -81,4 +81,4 @@ jobs:
             .cache/ci-failures/
           include-hidden-files: true
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3

@@ -81,4 +81,4 @@ jobs:
           name: cutter-upstream-${{ matrix.platform }}
           path: cutter-smoke.json
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 3

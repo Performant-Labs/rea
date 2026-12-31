@@ -126,4 +126,4 @@ jobs:
             windows-ghidra-x86-dll-proof.log
             windows-ghidra-dll-package-proof.log
             windows-ghidra-x86-dll-package-proof.log
-          retention-days: 30
+          retention-days: 3
